@@ -1,0 +1,883 @@
+﻿/* ============================================================
+   Brand Protection Module — Scoped Styles
+   Guardian Gaze · Brand Protection Page
+   ============================================================ */
+
+/* ── Hide scrollbars everywhere in brand protection ── */
+.bp-page *,
+.bp-panel *,
+.bp-modal-overlay * {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE / Edge */
+}
+
+.bp-page *::-webkit-scrollbar,
+.bp-panel *::-webkit-scrollbar,
+.bp-modal-overlay *::-webkit-scrollbar {
+  display: none;
+  /* Chrome / Safari */
+}
+
+/* ── Opt-in visible scrollbar inside bp-page ── */
+.bp-page .themed-scroll,
+.bp-panel .themed-scroll {
+  scrollbar-width: thin !important;
+  scrollbar-color: #A5A6D0 #EDEDFD !important;
+  -ms-overflow-style: auto !important;
+}
+
+.bp-page .themed-scroll::-webkit-scrollbar,
+.bp-panel .themed-scroll::-webkit-scrollbar {
+  display: block !important;
+  width: 8px !important;
+}
+
+.bp-page .themed-scroll::-webkit-scrollbar-track,
+.bp-panel .themed-scroll::-webkit-scrollbar-track {
+  background: #EDEDFD !important;
+  border-radius: 999px !important;
+}
+
+.bp-page .themed-scroll::-webkit-scrollbar-thumb,
+.bp-panel .themed-scroll::-webkit-scrollbar-thumb {
+  background: #A5A6D0 !important;
+  border-radius: 999px !important;
+}
+
+.bp-page .themed-scroll::-webkit-scrollbar-thumb:hover,
+.bp-panel .themed-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6060A6 !important;
+}
+
+/* ── Page wrapper ── */
+.bp-page {
+  /* padding: 28px 32px; */
+  background: #f7f8fa;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bp-page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 18px;
+}
+
+/* ── Tabs ── */
+.bp-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 24px;
+}
+
+.bp-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.bp-tab:hover {
+  color: #111827;
+}
+
+.bp-tab-active {
+  color: #6060A6;
+  border-bottom-color: #6060A6;
+  font-weight: 600;
+}
+
+/* ── Card ── */
+.bp-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  /* break-inside: avoid handles CSS Columns masonry correctly */
+  break-inside: avoid-column;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* .bp-card:hover {
+  transform: translateY(-6px);
+  z-index: 10;
+  box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.15);
+} */
+
+/* Perfect Centering Overlay */
+.bp-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  /* Vertical Center (Y-axis) */
+  justify-content: center;
+  /* Horizontal Center (X-axis) */
+  backdrop-filter: blur(1px);
+}
+
+/* Ensure content takes available space */
+.bp-card-content {
+  width: 100%;
+  flex-grow: 1;
+}
+
+.bp-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.bp-card-icon-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bp-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.bp-card-sub {
+  font-size: 12px;
+  color: #6B7280;
+  margin: 2px 0 0;
+}
+
+/* ── Icons (SVG-based, matching screenshot) ── */
+.bp-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.bp-icon-globe {
+  background: #eff6ff;
+  color: #6060A6;
+}
+
+.bp-icon-clock {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.bp-icon-shield {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+.bp-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.bp-card-sub {
+  font-size: 12px;
+  color: #6B7280;
+  margin: 2px 0 0;
+}
+
+.bp-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+.ds-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 1200px) {
+
+  .bp-summary-grid,
+  .ds-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+
+  .bp-summary-grid,
+  .ds-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Brand Risk Score gauge ── */
+.bp-gauge-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.bp-gauge-svg {
+  width: 120px;
+  height: 68px;
+}
+
+.bp-gauge-label {
+  position: absolute;
+  top: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.bp-gauge-pct {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+}
+
+.bp-gauge-text {
+  font-size: 11px;
+  color: #6B7280;
+}
+
+/* ── Domain Threats card ── */
+.bp-alert-tri {
+  color: #f97316;
+  font-size: 18px;
+}
+
+.bp-threat-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.bp-threat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.bp-threat-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  min-width: 36px;
+  line-height: 1;
+}
+
+.bp-threat-label {
+  flex: 1;
+  color: #374151;
+  font-size: 13px;
+}
+
+/* ── Domain Expiry card ── */
+.bp-expiry-main {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 10px;
+}
+
+.bp-expiry-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bp-exp-tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.bp-exp-red {
+  background: #ef4444;
+}
+
+.bp-exp-orange {
+  background: #f97316;
+}
+
+.bp-exp-green {
+  background: #22c55e;
+}
+
+/* ── Dark Web Exposure card ── */
+.bp-dark-stat {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.bp-dark-stat strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* ── Tables Grid (2 cols) ── */
+.bp-tables-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .bp-tables-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Bottom Grid — content-fit, no white gaps ── */
+.bp-bottom-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 14px;
+  align-items: start;
+  /* cards size to content, not to tallest sibling */
+}
+
+@media (max-width: 1100px) {
+  .bp-bottom-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .bp-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Section title ── */
+.bp-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 12px;
+}
+
+.bp-table-subhead {
+  font-size: 12px;
+  color: #6B7280;
+  margin-bottom: 10px;
+}
+
+/* ── Table ── */
+.bp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.bp-table th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  border-bottom: 1px solid #f3f4f6;
+  background: #fafafa;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.bp-table td {
+  padding: 9px 10px;
+  color: #374151;
+  border-bottom: 1px solid #f9fafb;
+  vertical-align: middle;
+}
+
+.bp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bp-tr-hover {
+  cursor: pointer;
+  transition: background 0.1s;
+
+  /* &:hover td {
+    background-color: #6060a61f;
+  } */
+}
+
+/* .bp-tr-hover:hover td {
+} */
+
+/* ── Domain pill ── */
+.bp-domain-pill {
+  background: #eff6ff;
+  color: #6060A6;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── Action buttons ── */
+.bp-action-icons {
+  display: flex;
+  gap: 4px;
+}
+
+.bp-act-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  color: #6B7280;
+  padding: 3px 5px;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.bp-act-btn:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+/* ── SSL status ── */
+.bp-ssl-ok {
+  color: #16a34a;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bp-ssl-warn {
+  color: #ca8a04;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bp-ssl-err {
+  color: #EF3737;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── Abuse score chip ── */
+.bp-abuse-score {
+  display: inline-block;
+  background: #fef3c7;
+  color: #b45309;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── Expiry bars ── */
+.bp-expiry-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.bp-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bp-bar-label {
+  width: 78px;
+  text-align: center;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.bp-bar-track {
+  flex: 1;
+  height: 14px;
+  background: #f3f4f6;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.bp-bar-fill {
+  height: 100%;
+  border-radius: 7px;
+  transition: width 0.6s ease;
+}
+
+/* ── Badges ── */
+.bp-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bp-badge-critical {
+  background: #fee2e2;
+  color: #EF3737;
+}
+
+.bp-badge-high {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.bp-badge-moderate {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.bp-badge-low {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.bp-badge-safe {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+/* ── Loading ── */
+.bp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  color: #6b7280;
+  gap: 14px;
+}
+
+.bp-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #6060A6;
+  border-radius: 50%;
+  animation: bp-spin 0.8s linear infinite;
+}
+
+@keyframes bp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Side Panel Overlay ── */
+.bp-panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@keyframes bp-slide-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.bp-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.bp-panel-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  word-break: break-all;
+}
+
+.bp-panel-close {
+  background: none;
+  border: none;
+  font-size: 17px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.bp-panel-close:hover {
+  background: #f3f4f6;
+}
+
+.bp-panel-body {
+  padding: 16px 20px;
+}
+
+.bp-panel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #f9fafb;
+  font-size: 13px;
+}
+
+.bp-panel-row span {
+  color: #6b7280;
+}
+
+.bp-panel-row strong {
+  color: #111827;
+  max-width: 60%;
+  text-align: right;
+  word-break: break-word;
+}
+
+.bp-panel-divider {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6B7280;
+  margin: 18px 0 10px;
+}
+
+.bp-panel-actions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bp-panel-actions li {
+  font-size: 13px;
+  color: #374151;
+  padding: 9px 12px;
+  background: #f9fafb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.bp-panel-actions li:hover {
+  background: #eff6ff;
+}
+
+/* ── Content wrapper ── */
+.bp-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* Agar overflow hidden hai to isey hata dein */
+  overflow: visible !important;
+  padding: 6px;
+}
+
+/* ── Modal overlay (centered popups — above side panel) ── */
+.bp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.bp-modal-box {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: bp-fade-in 0.18s ease;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.bp-modal-box::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes bp-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bp-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+}
+
+/* ── Side Panel — flex column so footer is always pinned ── */
+.bp-panel {
+  width: 380px;
+  max-width: 90vw;
+  background: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+  animation: bp-slide-in 0.22s ease;
+  overflow: hidden;
+}
+
+/* Badge for suspicious state */
+.bp-badge-suspicious {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* ── Three column grid (Domain Security detail rows) ── */
+.bp-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-items: start;
+  /* each card sizes to its own content height */
+}
+
+@media (max-width: 1100px) {
+  .bp-three-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .bp-three-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Fluid Masonry System ————————————————————————————————————
+   Uses CSS Columns for a true waterfall/masonry flow.
+   Items stack vertically within columns to fill all gaps.
+   Requires DashboardCards to have break-inside: avoid.
+   ————————————————————————————————————————————————————————── */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 16px;
+  /* Matches Tailwind gap-6 */
+  width: 100%;
+}
+
+/* Individual bricks in the masonry waterfall */
+.masonry-grid>* {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  /* Consistent vertical gap */
+  width: 100%;
+  display: block;
+  /* ensure block layout inside column */
+}
+
+@media (min-width: 768px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+/* ── Legacy Grid Overrides —————————————————————————————————── */
+.bp-bottom-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 24px;
+  align-items: start;
+  /* Fix: cards don't stretch vertically */
+}
+
+.bp-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+  /* Fix: cards don't stretch vertically */
+}
+
+@media (max-width: 1100px) {
+  .bp-three-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bp-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .bp-three-grid {
+    grid-template-columns: 1fr;
+  }
+}

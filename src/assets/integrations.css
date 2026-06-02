@@ -1,0 +1,52 @@
+/* ============================================================
+   Integrations Module — Scoped Styles
+   Guardian Gaze · Integrations Settings Page
+   ============================================================ */
+
+.gg-integrations-page {
+  background: var(--bg, #F5F6FA);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Roobert', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Hide scrollbars by default ── */
+.gg-integrations-page *,
+.gg-connect-modal * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.gg-integrations-page *::-webkit-scrollbar,
+.gg-connect-modal *::-webkit-scrollbar {
+  display: none;
+}
+
+.gg-connect-modal .themed-scroll {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--color-secondary, #A5A6D0) var(--color-bg-light, #EDEDFD) !important;
+  -ms-overflow-style: auto !important;
+}
+.gg-connect-modal .themed-scroll::-webkit-scrollbar { display: block !important; width: 8px !important; }
+.gg-connect-modal .themed-scroll::-webkit-scrollbar-track { background: var(--color-bg-light, #EDEDFD) !important; border-radius: 999px !important; }
+.gg-connect-modal .themed-scroll::-webkit-scrollbar-thumb { background: var(--color-secondary, #A5A6D0) !important; border-radius: 999px !important; }
+.gg-connect-modal .themed-scroll::-webkit-scrollbar-thumb:hover { background: var(--color-primary, #6060A6) !important; }
+
+/* ── Per-integration brand chips (logo placeholders) ── */
+.gg-int-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.gg-int-logo--jira       { background: var(--color-jira-blue,       #0052CC); }
+.gg-int-logo--slack      { background: var(--color-slack-yellow,    #E01E5A); }
+.gg-int-logo--teams      { background: #6264A7; }
+.gg-int-logo--servicenow { background: var(--color-servicenow-green,#62D84E); }
+.gg-int-logo--pagerduty  { background: #06AC38; }
+.gg-int-logo--webhook    { background: var(--color-primary,         #6060A6); }
